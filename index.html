@@ -641,8 +641,9 @@
             }, 250);
         }
 
-        function pauseTimer() {
+        function pauseTimer(keepAudio = false) {
             isRunning = false;
+            if (!keepAudio && !isAlarmActive) stopSilentLoop();
             setRunningUI(false);
             clearInterval(timerInterval);
             startPauseText.textContent = translations[currentLang].resume;
@@ -697,7 +698,7 @@
         }
 
         function finishTimer() {
-            pauseTimer();
+            pauseTimer(true);
             remainingSeconds = 0;
             overtimeSeconds = 0;
             isAlarmActive = true;
@@ -773,6 +774,7 @@
             stopOverlayFlashing();
             stopSound();
             stopVibration();
+            if (!isRunning) stopSilentLoop();
             startPauseText.textContent = translations[currentLang].start;
             setStartIcon('play');
             updateDisplay();
@@ -791,7 +793,38 @@
         }
 
         // iOS/Android only allow audio after a tap: unlock it when the user presses Start / a preset
+        // iOS/iPadOS: Web Audio is muted by the silent switch and can be suspended. Playing a silent <audio>
+        // loop (started by a tap) switches the page to the "playback" audio session and keeps audio unlocked.
+        let silentAudio = null;
+        function makeSilentWavUrl() {
+            const rate = 8000, n = rate; // 1 second of silence, 8-bit mono
+            const buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+            const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+            w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt ');
+            v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+            v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+            w(36, 'data'); v.setUint32(40, n, true);
+            new Uint8Array(buf, 44).fill(128);
+            return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+        }
+        function startSilentLoop() {
+            try {
+                if (navigator.audioSession) navigator.audioSession.type = 'playback';
+                if (!silentAudio) {
+                    silentAudio = new Audio(makeSilentWavUrl());
+                    silentAudio.loop = true;
+                    silentAudio.setAttribute('playsinline', '');
+                }
+                const p = silentAudio.play();
+                if (p && p.catch) p.catch(() => {});
+            } catch (e) {}
+        }
+        function stopSilentLoop() {
+            if (silentAudio) silentAudio.pause();
+        }
+
         function unlockAudio() {
+            startSilentLoop();
             try {
                 const ctx = getAudioContext();
                 const o = ctx.createOscillator();
