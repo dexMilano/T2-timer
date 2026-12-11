@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- Web app mode (iPhone / Android) -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="T2 Timer">
+    <meta name="theme-color" content="#000000">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFBElEQVR4Xu3cUY7jNhCEYU4QIDfIRXOOvWhukLc8CDAG9nrcLYrsqtb/ve+YbBVLsmHv13///D2A3/mDseAdwgHCgTyaAzQH8mgO0BzIozlAcyCP5gDNgTyaAzQH8mgO0BzIozlAcyCP5gDNgTyaAzQH8v7M/xMzf/36d92Ke393v/ltZWkyxlj+92t1DsfqZBz2vEqJtuHYec12vtZObcOBeYQDvJVFHs2B+zXHzk8gdr7WTp2bY8812/MqJTqHY4zlV65xMsYYX723hxnNmwMzCAfu924F82gO0BzIozlAcyCP5gDNgTyaAzQH8mgO0BzIoznwVv9fvL2T+j3BPb/YcKPvc6TS8LObZKV/OC7MxKveKWkbjqWZuElKuoVjcyZ6p6RPOMpj8V2P202HcEjFolNE7D/nkE1Gg/+dwbg5lGPxxPQu49ocRsnwrRC/5vCKhXWFmIXj2mQE277kRRU4hWP+IgXT8DORZWxgE46ZS3JJJl4JLulaBuEQvwbiy5uhHo7To1/UFpd8AcDlgzLpcJxLxuZYfGe34J+1+rJPYSwOxwLORUSQ7odg2RGXJ+Mhu5LsTrcRva2k5pW9GNu470IxHDtn+vG1JpP38e8rP5zK3Vasp/kqla3U3jeQC0dcau6FXNb5Sisc8aPjNfH4auMT2EAoHPG5xGetI77m+BxWEwpHUHzKauxWrhKO4HGxm++T4PqD01hNIhzBWQQnKy64i+BMlpIIBzTVhyN4RIIHzkJwL8HJrFMfjojgNI1Y7Kg4HOWHQ1ztfIrDEWFxyE7Q35dBOFClMhyRztQ/XjMiu4tMaZHKcECcdDgiB8ud8h7LwlHYlnaqZlUWjo+Uj9S1ZHeqGw6UqwlHVU/6KplYTTg+km3aRTT3KxoOKCAceItwQCkcJc9WDeyfm2JzaD6drSa461a/sl/hxHkVvMznKDYHRBAOKD2QwgXNAZoDeXd/t/L0zuLEe5PGuK2A2wryaA7QHMi7+wPpkzaffF9C8bZyz7cMgrsuCAen85z9cysIB1wQDvBuBXmizSH4dLaU5n5rwrH/2cpdycRqwgELuuHQbNoVZHdaFo6SnjRVNauycETIHqkLKe9ROhyoVRmOSFsqH6x5kd1FprRIZTggziAckePlSH9fxeEo7EwLtfMpDkeQ/iHLsthRfTiCh8NimkHBvQQns059OCBLIhzBIxI8cOKCuwjOZCmJcIwRnUVwsrKC61dIxhgy4YgLzleQ3cpVmiNeHmP4TTm1ZpHakGuO+Fy8TmF8tfEJbCDUHFnxiddyWecruXCkjo7+3FMrTO19A7lwpB4+Uvfy/ayTMcb4UkvrQ2qy2UitZr34B8XmOGRTm70e62RXkt3pNq1+ZX9clcJZZ2MhTve2cjg97s0RcVlnino4ZvKxp0VOx2LP8mYYhGOyQtZdg8axONiEY7JCzj3k/tZMJi5cxgZO4bgkH98Fn0vm03DiRRWYhePyfGwWjKMIv3DMP4KU8IrFQfdDsJ95zdprtQ+uzfFw7QPB5Uxj4d0cD8rTV15bhH1zaFaIeywOfcIh8qDaIxY9w1FVJJ0y0eeB9KOlT6wtM3GjcKzokt6ZuGM4nqQa5SZpeNLtgRQXcv2EFBsQDrxFOEA4kEdzgOZAHs0BmgN5NAdoDuTRHKA5kEdzgOZAHs0BmgN5NAdoDuTRHKA5kEdzgOZAHs0BmgN5NAdoDuT9D61xoSqSEU7JAAAAAElFTkSuQmCC">
+    <title>T2: The Timer [00:05:00]</title>
+    <!-- Custom Favicon: Black Stopwatch SVG on Orange Square Background -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23f97316'/%3E%3Cpath fill='%23000000' d='M256 112c-79.5 0-144 64.5-144 144s64.5 144 144 144 144-64.5 144-144-64.5-144-144-144zm0 256c-61.8 0-112-50.2-112-112s50.2-112 112-112 112 50.2 112 112-50.2 112-112 112zm40-144h-32v-64c0-8.8-7.2-16-16-16s-16 7.2-16 16v80c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16s-7.2-16-16-16zM288 64h-64c-8.8 0-16 7.2-16 16s7.2 16 16 16h64c8.8 0 16-7.2 16-16s-7.2-16-16-16z'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS (compilato e incorporato: nessuna dipendenza esterna) -->
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-auto{margin-top:auto;margin-bottom:auto}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.ms-2{margin-inline-start:.5rem}.mt-4{margin-top:1rem}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-full{height:100%}.min-h-\[1em\]{min-height:1em}.min-h-screen{min-height:100vh}.w-0{width:0}.w-1{width:.25rem}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-4xl{max-width:56rem}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-y-3{row-gap:.75rem}.space-x-1>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.25rem*var(--tw-space-x-reverse));margin-left:calc(.25rem*(1 - var(--tw-space-x-reverse)))}.space-x-1\.5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.375rem*var(--tw-space-x-reverse));margin-left:calc(.375rem*(1 - var(--tw-space-x-reverse)))}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.5rem*var(--tw-space-x-reverse));margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)))}.space-x-3>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.75rem*var(--tw-space-x-reverse));margin-left:calc(.75rem*(1 - var(--tw-space-x-reverse)))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-none{border-style:none}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-orange-500{--tw-bg-opacity:1;background-color:rgb(249 115 22/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-blue-500{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgba(59,130,246,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgba(37,99,235,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-orange-500{--tw-gradient-from:#f97316 var(--tw-gradient-from-position);--tw-gradient-to:rgba(249,115,22,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-red-500{--tw-gradient-from:#ef4444 var(--tw-gradient-from-position);--tw-gradient-to:rgba(239,68,68,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-red-600{--tw-gradient-from:#dc2626 var(--tw-gradient-from-position);--tw-gradient-to:rgba(220,38,38,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.to-orange-600{--tw-gradient-to:#ea580c var(--tw-gradient-to-position)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.text-center{text-align:center}.font-digital{font-family:Orbitron,monospace}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-wider{letter-spacing:.05em}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-\[0_0_50px_rgba\(255\2c 140\2c 0\2c 0\.8\)\]{--tw-shadow:0 0 50px rgba(255,140,0,.8);--tw-shadow-colored:0 0 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_50px_rgba\(37\2c 99\2c 235\2c 0\.8\)\]{--tw-shadow:0 0 50px rgba(37,99,235,.8);--tw-shadow-colored:0 0 50px var(--tw-shadow-color)}.shadow-\[0_0_50px_rgba\(37\2c 99\2c 235\2c 0\.8\)\],.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-150,.transition-opacity{transition-duration:.15s}.duration-300{transition-duration:.3s}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:start-\[2px\]:after{content:var(--tw-content);inset-inline-start:2px}.after\:top-\[2px\]:after{content:var(--tw-content);top:2px}.after\:h-4:after{content:var(--tw-content);height:1rem}.after\:w-4:after{content:var(--tw-content);width:1rem}.after\:rounded-full:after{content:var(--tw-content);border-radius:9999px}.after\:border:after{content:var(--tw-content);border-width:1px}.after\:border-slate-300:after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.after\:bg-white:after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked~.peer-checked\:bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:after\:translate-x-full:after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked~.peer-checked\:after\:border-white:after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.peer:focus~.peer-focus\:outline-none{outline:2px solid transparent;outline-offset:2px}.dark\:block:is(.dark *){display:block}.dark\:hidden:is(.dark *){display:none}.dark\:border-slate-800\/80:is(.dark *){border-color:rgba(30,41,59,.8)}.dark\:bg-black:is(.dark *){--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.dark\:bg-slate-700:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.dark\:bg-slate-800\/80:is(.dark *){background-color:rgba(30,41,59,.8)}.dark\:bg-slate-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.dark\:bg-slate-900\/80:is(.dark *){background-color:rgba(15,23,42,.8)}.dark\:from-orange-600:is(.dark *){--tw-gradient-from:#ea580c var(--tw-gradient-from-position);--tw-gradient-to:rgba(234,88,12,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.dark\:to-amber-500:is(.dark *){--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.dark\:text-black:is(.dark *){--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.dark\:text-orange-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 146 60/var(--tw-text-opacity,1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.dark\:hover\:bg-slate-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.peer:checked~.dark\:peer-checked\:bg-orange-500:is(.dark *){--tw-bg-opacity:1;background-color:rgb(249 115 22/var(--tw-bg-opacity,1))}.peer:checked~.dark\:peer-checked\:after\:border-slate-800:is(.dark *):after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}@media (min-width:640px){.sm\:mb-6{margin-bottom:1.5rem}.sm\:mt-6{margin-top:1.5rem}.sm\:h-10{height:2.5rem}.sm\:w-1\/2{width:50%}.sm\:w-auto{width:auto}.sm\:grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-3{gap:.75rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:py-3{padding-top:.75rem;padding-bottom:.75rem}.sm\:py-4{padding-top:1rem;padding-bottom:1rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:text-8xl{font-size:6rem;line-height:1}}</style>
+    <!-- Google Fonts: Orbitron, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        html, body { overscroll-behavior: none; }
+        body {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding-top: max(0.75rem, env(safe-area-inset-top));
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+            padding-left: max(0.75rem, env(safe-area-inset-left));
+            padding-right: max(0.75rem, env(safe-area-inset-right));
+        }
+        .ic { width:1em; height:1em; vertical-align:-0.125em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+        .dark .dark\:hidden, .dark svg.dark\:hidden { display:none; }
+
+        /* 16px minimum avoids the automatic zoom on iOS when a field gets focus */
+        select, input { font-size: 16px !important; }
+        input[type="number"] { font-size: 20px !important; }
+        button { touch-action: manipulation; }
+
+        /* Digital Display Font Styling - Fixed Slot Width with balanced colon spacing */
+        .digital-time-display {
+            font-family: 'Orbitron', monospace;
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: 0.08em; /* balanced letter spacing */
+            font-variant-numeric: tabular-nums;
+            font-feature-settings: "tnum";
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .digit-char {
+            display: inline-block;
+            text-align: center;
+            width: 0.85em; /* Generous fixed slot width prevents any overlapping */
+        }
+
+        .colon-char {
+            display: inline-block;
+            text-align: center;
+            width: 0.5em; /* Balanced colon width with equal visual breathing room */
+            opacity: 0.9;
+        }
+
+        .plus-char {
+            display: inline-block;
+            text-align: center;
+            width: 0.85em;
+        }
+
+        .dark .digital-time-display {
+            color: #ff8c00;
+            text-shadow: 0 0 20px rgba(255, 140, 0, 0.6), 0 0 40px rgba(255, 140, 0, 0.3);
+        }
+
+        html:not(.dark) .digital-time-display {
+            color: #2563eb;
+            text-shadow: 0 0 20px rgba(37, 99, 235, 0.5), 0 0 35px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Glassmorphism Styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .dark .glass-card {
+            background: rgba(10, 13, 20, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Dynamic Theme Buttons & Accents */
+        .theme-btn-primary {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        .theme-btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        .dark .theme-btn-primary {
+            background-color: #f97316;
+            color: #000000;
+        }
+        .dark .theme-btn-primary:hover {
+            background-color: #fb923c;
+        }
+
+        /* Hide number input spinners */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* Fullscreen custom styles for ultra-large view */
+        :fullscreen #appContainer,
+        :-webkit-full-screen #appContainer,
+        #appContainer.simulated-fullscreen {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            overflow-y: auto !important;
+            padding-top: max(1rem, env(safe-area-inset-top)) !important;
+            padding-bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+            max-width: none !important;
+            border-radius: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            padding: 1.5rem !important;
+            z-index: 99999 !important;
+        }
+
+        .dark :fullscreen #appContainer,
+        .dark :-webkit-full-screen #appContainer,
+        .dark #appContainer.simulated-fullscreen {
+            background: #000000 !important;
+        }
+
+        html:not(.dark) :fullscreen #appContainer,
+        html:not(.dark) :-webkit-full-screen #appContainer,
+        html:not(.dark) #appContainer.simulated-fullscreen {
+            background: #f8fafc !important;
+        }
+
+        :fullscreen .digital-time-display,
+        :-webkit-full-screen .digital-time-display,
+        #appContainer.simulated-fullscreen .digital-time-display {
+            line-height: 1 !important;
+        }
+
+        :fullscreen .fullscreen-bottom-controls,
+        :-webkit-full-screen .fullscreen-bottom-controls,
+        #appContainer.simulated-fullscreen .fullscreen-bottom-controls {
+            display: flex !important;
+            width: 100% !important;
+            max-width: 1400px !important;
+            margin: 0 auto !important;
+        }
+
+        :fullscreen .fs-progress-container,
+        :-webkit-full-screen .fs-progress-container,
+        #appContainer.simulated-fullscreen .fs-progress-container {
+            width: 100% !important;
+            max-width: 1400px !important;
+            margin-top: 1.5rem !important;
+            margin-bottom: 1.5rem !important;
+        }
+
+        /* Barra di avanzamento più alta in modalità Fullscreen */
+        :fullscreen .fs-progress-bar-wrapper,
+        :-webkit-full-screen .fs-progress-bar-wrapper,
+        #appContainer.simulated-fullscreen .fs-progress-bar-wrapper {
+            height: min(10vh, 4.5rem) !important;
+            border-radius: 1.25rem !important;
+        }
+
+        :fullscreen #percentDisplay,
+        :-webkit-full-screen #percentDisplay,
+        #appContainer.simulated-fullscreen #percentDisplay {
+            font-size: min(3vw, 1.5rem) !important;
+        }
+
+        #progressBar {
+            transition: width 0.3s ease-out, background-color 0.3s ease;
+        }
+        /* ---- Phone in landscape (short, wide screen): compact two-column layout ---- */
+        @media (orientation: landscape) and (max-height: 520px) {
+            body { padding-top: max(0.25rem, env(safe-area-inset-top)); padding-bottom: max(0.25rem, env(safe-area-inset-bottom)); }
+            #appContainer { max-width: none !important; padding: 0.55rem 0.9rem !important; border-radius: 1.25rem !important; }
+            .app-header { padding-bottom: 0.4rem !important; margin-bottom: 0.3rem !important; flex-wrap: nowrap !important; }
+            .app-header h1 { font-size: 1rem !important; }
+            .app-header > div:first-child > div:first-child { width: 2rem !important; height: 2rem !important; font-size: 1rem !important; }
+            .app-header button { padding: 0.45rem 0.6rem !important; font-size: 1rem !important; }
+            .app-header select { padding: 0.35rem !important; }
+            .app-center { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: auto !important; margin-bottom: auto !important; }
+            .fs-progress-container { margin-top: 0.4rem !important; margin-bottom: 0.1rem !important; }
+            .fs-progress-bar-wrapper { height: 1.7rem !important; }
+            .fullscreen-bottom-controls { flex-direction: row !important; align-items: stretch !important; gap: 0.6rem !important; margin-top: 0.4rem !important; }
+            .fullscreen-bottom-controls > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+            .presets-box { flex: 1.25 1 0; padding: 0.4rem 0.5rem !important; }
+            .presets-box .grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0.35rem !important; }
+            .presets-box .grid button { padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; font-size: 1rem !important; }
+            .presets-box > div:first-child { margin-bottom: 0.3rem !important; }
+            .actions-row { flex: 1 1 0; flex-direction: column !important; align-items: stretch !important; gap: 0.4rem !important; }
+            .actions-row > div { width: 100% !important; flex: 0 0 auto !important; }
+            .actions-row > div:first-child { padding: 0.2rem !important; }
+            .actions-row > div:last-child { flex: 1 1 auto !important; }
+            .actions-row #startPauseBtn, .actions-row #resetBtn { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+            :fullscreen .fs-progress-bar-wrapper, :-webkit-full-screen .fs-progress-bar-wrapper,
+            #appContainer.simulated-fullscreen .fs-progress-bar-wrapper { height: 1.9rem !important; }
+        
+            /* Timer running: hide presets and manual inputs, maximise the digits */
+            #appContainer.is-running .presets-box,
+            #appContainer.is-running .actions-row > div:first-child { display: none !important; }
+            #appContainer.is-running .actions-row { flex-direction: row !important; }
+            #appContainer.is-running .actions-row > div:last-child { width: 100% !important; }
+            #appContainer.is-running .app-center { margin-top: auto !important; margin-bottom: auto !important; }
+        }
+
+        /* ---- Digit sizing ----
+           --w  = width in em of the whole time (set by JS: HH:MM:SS or MM:SS, with/without "+")
+           --wp = width in em of the widest line in the stacked portrait layout
+           The font grows to fill the available width, limited by the available height. */
+        :root { --vh: 1vh; --w: 4.5; --wp: 2; }
+        @supports (height: 1dvh) { :root { --vh: 1dvh; } }
+
+        .tl { display: inline-flex; align-items: center; justify-content: center; }
+        #timeDisplay, #alarmOverlayText { font-size: var(--fs) !important; }
+
+        #appContainer {
+            --lines: 1;
+            --fs: min(calc(min(100vw - 5rem, 52rem) / var(--w)), calc(var(--vh) * 40));
+        }
+        #appContainer.simulated-fullscreen, #appContainer:fullscreen, #appContainer:-webkit-full-screen {
+            --fs: min(calc((100vw - 4rem) / var(--w)), calc(var(--vh) * 36));
+        }
+
+        /* Phone, landscape */
+        @media (orientation: landscape) and (max-height: 520px) {
+            #appContainer { --fs: min(calc((100vw - 4rem) / var(--w)), calc(var(--vh) * 27)); }
+            #appContainer.is-running { --fs: min(calc((100vw - 4rem) / var(--w)), calc(var(--vh) * 42)); }
+            #appContainer.simulated-fullscreen, #appContainer:fullscreen, #appContainer:-webkit-full-screen {
+                --fs: min(calc((100vw - 3rem) / var(--w)), calc(var(--vh) * 36));
+            }
+            #appContainer.is-running.simulated-fullscreen, #appContainer.is-running:fullscreen, #appContainer.is-running:-webkit-full-screen {
+                --fs: min(calc((100vw - 3rem) / var(--w)), calc(var(--vh) * 44));
+            }
+        }
+
+        /* Phone, portrait: progress bar first, then minutes ABOVE seconds, much larger digits */
+        @media (orientation: portrait) and (max-width: 640px) {
+            #appContainer {
+                --lines: 2;
+                --fs: min(calc((100vw - 4.5rem) / var(--wp)), calc(var(--vh) * 17));
+            }
+            #appContainer.simulated-fullscreen, #appContainer:fullscreen, #appContainer:-webkit-full-screen {
+                --fs: min(calc((100vw - 3.5rem) / var(--wp)), calc(var(--vh) * 20));
+            }
+            #timeDisplay, #alarmOverlayText { flex-direction: column; }
+            .tl-sep { display: none; }
+            .app-center .fs-progress-container { order: -1; margin-top: 0 !important; margin-bottom: 0.9rem !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 dark:bg-black text-slate-800 dark:text-slate-100 min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 transition-colors duration-300">
+
+    <!-- Main Application Card -->
+    <div id="appContainer" class="glass-card w-full max-w-4xl rounded-3xl p-5 sm:p-8 shadow-2xl transition-all duration-300 relative flex flex-col justify-between">
+        
+        <!-- Header Controls -->
+        <div class="app-header flex flex-wrap items-center justify-between gap-y-3 border-b border-slate-200 dark:border-slate-800/80 pb-4 mb-4 sm:mb-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl theme-btn-primary flex items-center justify-center font-bold text-xl shadow-lg transition-colors duration-300">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M10 2h4M12 2v3"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black tracking-wider text-slate-900 dark:text-white uppercase">T2: The Timer</h1>
+                </div>
+            </div>
+
+            <!-- Top Right Action Icons -->
+            <div class="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+                <!-- Language Selector Dropdown -->
+                <select id="langSelect" onchange="changeLanguage(this.value)" class="p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm focus:outline-none cursor-pointer border-none transition-all">
+                    <option value="ENG" class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">ENG</option>
+                    <option value="ITA" class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">ITA</option>
+                </select>
+
+                <!-- Sound Type Dropdown with Speaker Icon -->
+                <div class="flex items-center space-x-1.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-2xl">
+                    <svg style="margin-left:0.625rem" class="ic text-blue-600 dark:text-orange-400 text-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+                    <select id="soundTypeSelect" onchange="changeSoundType(this.value)" class="p-2 rounded-2xl bg-transparent text-slate-700 dark:text-slate-200 font-bold text-sm focus:outline-none cursor-pointer border-none transition-all">
+                        <option value="none" selected class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100" id="optNone">&lt;None&gt;</option>
+                        <option value="trumpet" class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100" id="optTrumpet">Trumpet</option>
+                        <option value="bell" class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100" id="optBell">Bell</option>
+                        <option value="ship" class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100" id="optShip">Ship Horn</option>
+                        <option value="sonar" class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100" id="optSonar">Sonar</option>
+                        <option value="checkin" class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100" id="optCheckin">Check-in</option>
+                    </select>
+                </div>
+
+                <!-- Keep screen on (Wake Lock) -->
+                <button id="wakeBtn" onclick="toggleWake()" class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center justify-center text-lg" title="Keep screen on">
+                    <span id="wakeIcon" class="inline-flex text-blue-600 dark:text-orange-400"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg></span>
+                </button>
+
+                <!-- Light/Dark Mode Switcher -->
+                <button onclick="toggleTheme()" class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center justify-center text-lg" title="Toggle Theme">
+                    <svg class="ic dark:hidden text-amber-500" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="ic hidden dark:block text-orange-400" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+
+                <!-- Fullscreen Toggle -->
+                <button onclick="toggleFullscreen()" class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center justify-center text-lg" title="Toggle Fullscreen">
+                    <svg class="ic text-blue-600 dark:text-orange-400" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Center Section: Giant Display & Progress Bar -->
+        <div class="app-center flex flex-col items-center justify-center my-auto py-2 sm:py-6">
+            <!-- Digital Display -->
+            <div class="w-full flex justify-center items-center my-2 relative min-h-[1em]">
+                <div id="timeDisplay" class="digital-time-display select-none"></div>
+                
+                <!-- Alarm Flash Overlay Box -->
+                <div id="alarmOverlay" class="hidden absolute inset-0 rounded-2xl flex items-center justify-center pointer-events-none transition-opacity duration-150">
+                    <div id="alarmOverlayText" class="digital-time-display text-white dark:text-black font-bold"></div>
+                </div>
+            </div>
+
+            <!-- Progress Bar directly under the time display -->
+            <div class="fs-progress-container w-full mt-4 sm:mt-6 mb-2">
+                <div class="fs-progress-bar-wrapper w-full bg-slate-200 dark:bg-slate-800 rounded-2xl h-8 sm:h-10 p-1 relative shadow-inner overflow-hidden flex items-center">
+                    <div id="progressBar" class="h-full rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 dark:from-orange-600 dark:to-amber-500 transition-all duration-300 w-0 flex items-center justify-center"></div>
+                    <span id="percentDisplay" class="absolute inset-0 flex items-center justify-center font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 tracking-wider">100% REMAINING</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls & Setting Area -->
+        <div class="fullscreen-bottom-controls flex flex-col space-y-4 mt-4">
+            
+            <!-- Quick Preset Buttons Grid -->
+            <div class="presets-box bg-slate-100 dark:bg-slate-900/80 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800/80">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="labelQuickPresets" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Quick Presets</span>
+                    
+                    <label class="inline-flex items-center cursor-pointer select-none">
+                        <input type="checkbox" id="sumToggle" class="sr-only peer">
+                        <div class="relative w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:peer-checked:after:border-slate-800 peer-checked:bg-blue-600 dark:peer-checked:bg-orange-500"></div>
+                        <span id="labelAddMinutes" class="ms-2 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">Add Minutes</span>
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                    <button onclick="handlePresetClick(1)" class="py-2 sm:py-3 rounded-xl theme-btn-primary font-black text-lg sm:text-xl transition-all active:scale-95 shadow">1m</button>
+                    <button onclick="handlePresetClick(2)" class="py-2 sm:py-3 rounded-xl theme-btn-primary font-black text-lg sm:text-xl transition-all active:scale-95 shadow">2m</button>
+                    <button onclick="handlePresetClick(3)" class="py-2 sm:py-3 rounded-xl theme-btn-primary font-black text-lg sm:text-xl transition-all active:scale-95 shadow">3m</button>
+                    <button onclick="handlePresetClick(5)" class="py-2 sm:py-3 rounded-xl theme-btn-primary font-black text-lg sm:text-xl transition-all active:scale-95 shadow">5m</button>
+                    <button onclick="handlePresetClick(10)" class="py-2 sm:py-3 rounded-xl theme-btn-primary font-black text-lg sm:text-xl transition-all active:scale-95 shadow">10m</button>
+                    <button onclick="handlePresetClick(15)" class="py-2 sm:py-3 rounded-xl theme-btn-primary font-black text-lg sm:text-xl transition-all active:scale-95 shadow">15m</button>
+                    <button onclick="handlePresetClick(30)" class="py-2 sm:py-3 rounded-xl theme-btn-primary font-black text-lg sm:text-xl transition-all active:scale-95 shadow">30m</button>
+                    <button onclick="handlePresetClick(60)" class="py-2 sm:py-3 rounded-xl theme-btn-primary font-black text-lg sm:text-xl transition-all active:scale-95 shadow">60m</button>
+                </div>
+            </div>
+
+            <!-- Manual Time Inputs & Action Buttons Row -->
+            <div class="actions-row flex flex-col sm:flex-row items-center gap-3">
+                <div class="flex items-center space-x-2 bg-slate-100 dark:bg-slate-900/80 p-2 rounded-2xl border border-slate-200 dark:border-slate-800/80 w-full sm:w-auto justify-center">
+                    <div class="flex flex-col items-center px-2">
+                        <label id="labelHours" class="text-[10px] uppercase font-bold text-slate-400">Hours</label>
+                        <input type="number" id="inputHours" min="0" max="99" value="0" placeholder="0" class="w-14 text-center bg-transparent text-xl font-bold font-digital focus:outline-none text-slate-900 dark:text-white" onchange="manualInputChanged()">
+                    </div>
+                    <span class="text-xl font-bold text-slate-400">:</span>
+                    <div class="flex flex-col items-center px-2">
+                        <label id="labelMinutes" class="text-[10px] uppercase font-bold text-slate-400">Minutes</label>
+                        <input type="number" id="inputMinutes" min="0" max="59" value="5" placeholder="5" class="w-14 text-center bg-transparent text-xl font-bold font-digital focus:outline-none text-slate-900 dark:text-white" onchange="manualInputChanged()">
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-3 w-full sm:w-1/2 flex-1">
+                    <button id="startPauseBtn" onclick="toggleTimer()" class="flex-1 py-3 sm:py-4 rounded-2xl theme-btn-primary font-black text-lg shadow-lg transition-all flex items-center justify-center space-x-2 active:scale-95">
+                        <span id="startPauseIcon" class="inline-flex"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span>
+                        <span id="startPauseText">Start</span>
+                    </button>
+                    <button id="resetBtn" onclick="resetTimer()" class="py-3 sm:py-4 px-6 rounded-2xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-lg transition-all active:scale-95" title="Reset Timer">
+                        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const translations = {
+            ENG: {
+                quickPresets: "Quick Presets",
+                addMinutes: "Add Minutes",
+                hours: "Hours",
+                minutes: "Minutes",
+                start: "Start",
+                pause: "Pause",
+                resume: "Resume",
+                stopAlarm: "Stop Alarm",
+                remaining: "REMAINING",
+                passedBy: "PASSED BY",
+                none: "<None>",
+                trumpet: "Trumpet",
+                bell: "Bell",
+                ship: "Ship Horn",
+                sonar: "Sonar",
+                checkin: "Check-in"
+            },
+            ITA: {
+                quickPresets: "Preset Rapidi",
+                addMinutes: "Somma Minuti",
+                hours: "Ore",
+                minutes: "Minuti",
+                start: "Avvia",
+                pause: "Pausa",
+                resume: "Riprendi",
+                stopAlarm: "Ferma Allarme",
+                remaining: "RIMASTO",
+                passedBy: "SCADUTO DA",
+                none: "<Nessuno>",
+                trumpet: "Tromba",
+                bell: "Campana",
+                ship: "Nave",
+                sonar: "Sonar",
+                checkin: "Check-in"
+            }
+        };
+
+        let currentLang = "ENG";
+        let soundType = "none";
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+
+            document.getElementById('labelQuickPresets').textContent = t.quickPresets;
+            document.getElementById('labelAddMinutes').textContent = t.addMinutes;
+            document.getElementById('labelHours').textContent = t.hours;
+            document.getElementById('labelMinutes').textContent = t.minutes;
+
+            const soundSelect = document.getElementById('soundTypeSelect');
+            soundSelect.options[0].textContent = t.none;
+            document.getElementById('optTrumpet').textContent = t.trumpet;
+            document.getElementById('optBell').textContent = t.bell;
+            document.getElementById('optShip').textContent = t.ship;
+            document.getElementById('optSonar').textContent = t.sonar;
+            document.getElementById('optCheckin').textContent = t.checkin;
+
+            if (isAlarmActive) {
+                startPauseText.textContent = t.stopAlarm;
+            } else if (isRunning) {
+                startPauseText.textContent = t.pause;
+            } else if (remainingSeconds < totalSeconds && remainingSeconds > 0) {
+                startPauseText.textContent = t.resume;
+            } else {
+                startPauseText.textContent = t.start;
+            }
+
+            updateDisplay();
+        }
+
+        function changeSoundType(type) {
+            soundType = type;
+            stopSound();
+            unlockAudio();
+        }
+
+        let totalSeconds = 300;
+        let remainingSeconds = 300;
+        let overtimeSeconds = 0;
+        let timerInterval = null;
+        let overtimeInterval = null;
+        let isRunning = false;
+        let isAlarmActive = false;
+        let alarmAudioContext = null;
+        let soundLoopInterval = null;
+        let flashTimerInterval = null;
+        let vibrationInterval = null;
+
+        const timeDisplay = document.getElementById('timeDisplay');
+        const alarmOverlay = document.getElementById('alarmOverlay');
+        const alarmOverlayText = document.getElementById('alarmOverlayText');
+        const progressBar = document.getElementById('progressBar');
+        const percentDisplay = document.getElementById('percentDisplay');
+        const inputHours = document.getElementById('inputHours');
+        const inputMinutes = document.getElementById('inputMinutes');
+        const startPauseBtn = document.getElementById('startPauseBtn');
+        const startPauseIcon = document.getElementById('startPauseIcon');
+        const startPauseText = document.getElementById('startPauseText');
+        const appContainer = document.getElementById('appContainer');
+        const sumToggle = document.getElementById('sumToggle');
+
+        window.onload = function() {
+            updateDisplay();
+        };
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            updateDisplay();
+        }
+
+        // Hours are shown only when the time is 1 hour or more
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = seconds % 60;
+            const p = n => String(n).padStart(2, '0');
+            return h > 0 ? `${p(h)}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
+        }
+
+        function digitsHtml(str) {
+            return str.split('').map(ch => `<span class="digit-char">${ch}</span>`).join('');
+        }
+
+        // Layout: [line 1: (+)(HH:)MM] [:] [line 2: SS]. In portrait phones the two lines are stacked.
+        function renderDigitalTime(timeStr, hasPlus = false) {
+            const parts = timeStr.split(':');
+            const sec = parts.pop();
+            const line1 = (hasPlus ? `<span class="plus-char">+</span>` : '') +
+                parts.map(p => digitsHtml(p)).join(`<span class="colon-char">:</span>`);
+            // Width in em of the full time and of the widest portrait line (digit slot .85em, colon .5em, spacing .08em)
+            const nd = timeStr.replace(/:/g, '').length, nc = parts.length;
+            const total = nd * 0.85 + nc * 0.5 + (hasPlus ? 0.85 : 0) + (nd + nc + (hasPlus ? 1 : 0)) * 0.08;
+            const d1 = parts.join('').length, c1 = parts.length - 1;
+            const w1 = d1 * 0.85 + Math.max(c1, 0) * 0.5 + (hasPlus ? 0.85 : 0) + (d1 + Math.max(c1, 0) + (hasPlus ? 1 : 0)) * 0.08;
+            const w2 = 2 * 0.85 + 0.16;
+            const root = document.documentElement.style;
+            root.setProperty('--w', (total + 0.25).toFixed(2));
+            root.setProperty('--wp', (Math.max(w1, w2) + 0.2).toFixed(2));
+            return `<span class="tl">${line1}</span><span class="colon-char tl-sep">:</span><span class="tl">${digitsHtml(sec)}</span>`;
+        }
+
+        function updateDisplay() {
+            if (isAlarmActive) {
+                const rawTime = formatTime(overtimeSeconds);
+                const formattedOvertime = `+${rawTime}`;
+                const htmlContent = renderDigitalTime(rawTime, true);
+                
+                timeDisplay.innerHTML = htmlContent;
+                alarmOverlayText.innerHTML = htmlContent;
+                document.title = `T2: The Timer [${formattedOvertime}]`;
+
+                progressBar.style.width = `100%`;
+                percentDisplay.textContent = `${translations[currentLang].passedBy} ${formattedOvertime}`;
+                return;
+            }
+
+            const formatted = formatTime(remainingSeconds);
+            timeDisplay.innerHTML = renderDigitalTime(formatted, false);
+            document.title = `T2: The Timer [${formatted}]`;
+
+            const percentage = totalSeconds > 0 ? (remainingSeconds / totalSeconds) * 100 : 0;
+            progressBar.style.width = `${percentage}%`;
+            percentDisplay.textContent = `${Math.round(percentage)}% ${translations[currentLang].remaining}`;
+
+            if (document.documentElement.classList.contains('dark')) {
+                if (percentage < 15) {
+                    progressBar.className = "h-full rounded-xl bg-gradient-to-r from-red-600 to-orange-600 transition-all duration-300 flex items-center justify-center";
+                } else {
+                    progressBar.className = "h-full rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 transition-all duration-300 flex items-center justify-center";
+                }
+            } else {
+                if (percentage < 15) {
+                    progressBar.className = "h-full rounded-xl bg-gradient-to-r from-red-500 to-rose-600 transition-all duration-300 flex items-center justify-center";
+                } else {
+                    progressBar.className = "h-full rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 flex items-center justify-center";
+                }
+            }
+        }
+
+        function toggleTimer() {
+            if (isAlarmActive) {
+                stopAlarm();
+                return;
+            }
+
+            if (isRunning) {
+                pauseTimer();
+            } else {
+                if (remainingSeconds <= 0) return;
+                startTimer();
+            }
+        }
+
+        const ICON_SVG = {
+            play: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>',
+            pause: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg>',
+            bellslash: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5M17 17H3s3-2 3-9a4.7 4.7 0 0 1 .3-1.7M10.3 21a1.94 1.94 0 0 0 3.4 0M2 2l20 20"/></svg>'
+        };
+        function setStartIcon(name) { startPauseIcon.innerHTML = ICON_SVG[name]; }
+
+        function setRunningUI(on) {
+            appContainer.classList.toggle('is-running', on);
+        }
+
+        function startTimer() {
+            if (remainingSeconds <= 0) return;
+            isRunning = true;
+            setRunningUI(true);
+            isAlarmActive = false;
+            startPauseText.textContent = translations[currentLang].pause;
+            setStartIcon('pause');
+
+            // Based on the real clock: stays accurate even if the phone throttles the page
+            const endTime = Date.now() + remainingSeconds * 1000;
+            unlockAudio();
+            requestWake();
+            timerInterval = setInterval(() => {
+                const left = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+                if (left !== remainingSeconds) {
+                    remainingSeconds = left;
+                    updateDisplay();
+                }
+                if (remainingSeconds <= 0) finishTimer();
+            }, 250);
+        }
+
+        function pauseTimer() {
+            isRunning = false;
+            setRunningUI(false);
+            clearInterval(timerInterval);
+            startPauseText.textContent = translations[currentLang].resume;
+            setStartIcon('play');
+        }
+
+        function resetTimer() {
+            stopAlarm();
+            pauseTimer();
+            readInputsToTimer();
+            startPauseText.textContent = translations[currentLang].start;
+            setStartIcon('play');
+        }
+
+        function manualInputChanged() {
+            if (!isRunning) {
+                readInputsToTimer();
+            }
+        }
+
+        function readInputsToTimer() {
+            const h = parseInt(inputHours.value) || 0;
+            const m = parseInt(inputMinutes.value) || 0;
+            totalSeconds = (h * 3600) + (m * 60);
+            remainingSeconds = totalSeconds;
+            overtimeSeconds = 0;
+            updateDisplay();
+        }
+
+        function handlePresetClick(minutesToAdd) {
+            unlockAudio();
+            requestWake();
+            stopAlarm();
+            pauseTimer();
+
+            const isSumActive = sumToggle.checked;
+
+            if (isSumActive) {
+                totalSeconds += minutesToAdd * 60;
+                remainingSeconds = totalSeconds;
+            } else {
+                totalSeconds = minutesToAdd * 60;
+                remainingSeconds = totalSeconds;
+            }
+
+            inputHours.value = Math.floor(totalSeconds / 3600);
+            inputMinutes.value = Math.floor((totalSeconds % 3600) / 60);
+
+            startPauseText.textContent = translations[currentLang].start;
+            setStartIcon('play');
+            updateDisplay();
+        }
+
+        function finishTimer() {
+            pauseTimer();
+            remainingSeconds = 0;
+            overtimeSeconds = 0;
+            isAlarmActive = true;
+            setRunningUI(true); // keep the big digits while the alarm is ringing
+
+            if (overtimeInterval) clearInterval(overtimeInterval);
+            const overtimeStart = Date.now();
+            overtimeInterval = setInterval(() => {
+                if (isAlarmActive) {
+                    const o = Math.floor((Date.now() - overtimeStart) / 1000);
+                    if (o !== overtimeSeconds) {
+                        overtimeSeconds = o;
+                        updateDisplay();
+                    }
+                }
+            }, 250);
+
+            updateDisplay();
+            startOverlayFlashing();
+
+            startPauseText.textContent = translations[currentLang].stopAlarm;
+            setStartIcon('bellslash');
+
+            playSelectedSound();
+            startVibration();
+        }
+
+        function startOverlayFlashing() {
+            stopOverlayFlashing();
+
+            const isDark = document.documentElement.classList.contains('dark');
+            
+            if (isDark) {
+                alarmOverlay.className = "absolute inset-0 rounded-2xl flex items-center justify-center pointer-events-none bg-orange-500 shadow-[0_0_50px_rgba(255,140,0,0.8)]";
+                alarmOverlayText.className = "digital-time-display text-black font-bold";
+            } else {
+                alarmOverlay.className = "absolute inset-0 rounded-2xl flex items-center justify-center pointer-events-none bg-blue-600 shadow-[0_0_50px_rgba(37,99,235,0.8)]";
+                alarmOverlayText.className = "digital-time-display text-white font-bold";
+            }
+
+            alarmOverlayText.innerHTML = renderDigitalTime("00:00", true);
+
+            function cycleFlash() {
+                alarmOverlay.classList.remove('hidden');
+
+                setTimeout(() => {
+                    if (flashTimerInterval) {
+                        alarmOverlay.classList.add('hidden');
+                    }
+                }, 500);
+            }
+
+            cycleFlash();
+            flashTimerInterval = setInterval(cycleFlash, 1500);
+        }
+
+        function stopOverlayFlashing() {
+            if (flashTimerInterval) {
+                clearInterval(flashTimerInterval);
+                flashTimerInterval = null;
+            }
+            alarmOverlay.classList.add('hidden');
+        }
+
+        function stopAlarm() {
+            isAlarmActive = false;
+            setRunningUI(false);
+            if (overtimeInterval) {
+                clearInterval(overtimeInterval);
+                overtimeInterval = null;
+            }
+            overtimeSeconds = 0;
+            stopOverlayFlashing();
+            stopSound();
+            stopVibration();
+            startPauseText.textContent = translations[currentLang].start;
+            setStartIcon('play');
+            updateDisplay();
+        }
+
+        let masterGain = null;
+
+        function getAudioContext() {
+            if (!alarmAudioContext) {
+                alarmAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (alarmAudioContext.state !== 'running') {
+                alarmAudioContext.resume().catch(() => {});
+            }
+            return alarmAudioContext;
+        }
+
+        // iOS/Android only allow audio after a tap: unlock it when the user presses Start / a preset
+        function unlockAudio() {
+            try {
+                const ctx = getAudioContext();
+                const o = ctx.createOscillator();
+                const g = ctx.createGain();
+                g.gain.value = 0;
+                o.connect(g); g.connect(ctx.destination);
+                o.start(); o.stop(ctx.currentTime + 0.01);
+            } catch (e) {}
+        }
+
+        function startVibration() {
+            stopVibration();
+            if (!navigator.vibrate) return;
+            const buzz = () => navigator.vibrate([400, 200, 400]);
+            buzz();
+            vibrationInterval = setInterval(buzz, 2000);
+        }
+
+        function stopVibration() {
+            if (vibrationInterval) { clearInterval(vibrationInterval); vibrationInterval = null; }
+            if (navigator.vibrate) navigator.vibrate(0);
+        }
+
+        function playSelectedSound() {
+            stopSound();
+            if (soundType === 'none') return;
+
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            masterGain = ctx.createGain();
+            masterGain.gain.value = 1;
+            masterGain.connect(ctx.destination);
+
+            function executeSound() {
+                if (soundType === 'none' || !alarmAudioContext || !masterGain) return;
+                const now = ctx.currentTime;
+
+                if (soundType === 'trumpet') {
+                    const notes = [
+                        { f: 349.23, d: 0.15 }, { f: 440.00, d: 0.15 },
+                        { f: 523.25, d: 0.15 }, { f: 698.46, d: 0.40 },
+                        { f: 523.25, d: 0.15 }, { f: 698.46, d: 0.60 }
+                    ];
+                    let cur = now;
+                    notes.forEach(note => {
+                        const osc1 = ctx.createOscillator();
+                        const osc2 = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc1.type = 'sawtooth'; osc2.type = 'sawtooth';
+                        osc1.frequency.value = note.f;
+                        osc2.frequency.value = note.f * 1.005;
+
+                        gain.gain.setValueAtTime(0, cur);
+                        gain.gain.linearRampToValueAtTime(0.3, cur + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.001, cur + note.d);
+
+                        osc1.connect(gain); osc2.connect(gain); gain.connect(masterGain);
+                        osc1.start(cur); osc2.start(cur);
+                        osc1.stop(cur + note.d); osc2.stop(cur + note.d);
+                        cur += note.d + 0.05;
+                    });
+                } 
+                else if (soundType === 'bell') {
+                    const freqs = [216, 432, 648];
+                    freqs.forEach((f, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = f;
+
+                        const vol = 0.25 / (idx + 1);
+                        gain.gain.setValueAtTime(0, now);
+                        gain.gain.linearRampToValueAtTime(vol, now + 0.15);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.5);
+
+                        osc.connect(gain); gain.connect(masterGain);
+                        osc.start(now); osc.stop(now + 3.6);
+                    });
+                }
+                else if (soundType === 'ship') {
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const gain = ctx.createGain();
+
+                    osc1.type = 'sawtooth'; osc2.type = 'triangle';
+                    osc1.frequency.value = 85; osc2.frequency.value = 87;
+
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.7, now + 0.3);
+                    gain.gain.setValueAtTime(0.7, now + 1.8);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
+
+                    osc1.connect(gain); osc2.connect(gain); gain.connect(masterGain);
+                    osc1.start(now); osc2.start(now);
+                    osc1.stop(now + 2.6); osc2.stop(now + 2.6);
+                }
+                else if (soundType === 'sonar') {
+                    const pingTimes = [now, now + 0.4, now + 0.8];
+                    const vols = [0.4, 0.15, 0.05];
+
+                    pingTimes.forEach((t, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(1250, t);
+                        osc.frequency.exponentialRampToValueAtTime(800, t + 0.3);
+
+                        gain.gain.setValueAtTime(0, t);
+                        gain.gain.linearRampToValueAtTime(vols[i], t + 0.01);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+
+                        osc.connect(gain); gain.connect(masterGain);
+                        osc.start(t); osc.stop(t + 0.36);
+                    });
+                }
+                else if (soundType === 'checkin') {
+                    const chimeNotes = [
+                        { f: 554.37, t: now, d: 0.4 },
+                        { f: 440.00, t: now + 0.25, d: 0.4 },
+                        { f: 659.25, t: now + 0.50, d: 0.6 }
+                    ];
+
+                    chimeNotes.forEach(n => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = n.f;
+
+                        gain.gain.setValueAtTime(0, n.t);
+                        gain.gain.linearRampToValueAtTime(0.3, n.t + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, n.t + n.d);
+
+                        osc.connect(gain); gain.connect(masterGain);
+                        osc.start(n.t); osc.stop(n.t + n.d + 0.05);
+                    });
+                }
+            }
+
+            executeSound();
+
+            let loopDuration = 2000;
+            if (soundType === 'bell') loopDuration = 4000;
+            if (soundType === 'ship') loopDuration = 3200;
+            if (soundType === 'sonar') loopDuration = 2200;
+            if (soundType === 'checkin') loopDuration = 2500;
+
+            soundLoopInterval = setInterval(executeSound, loopDuration);
+        }
+
+        function stopSound() {
+            if (soundLoopInterval) {
+                clearInterval(soundLoopInterval);
+                soundLoopInterval = null;
+            }
+            // Cut any note still ringing, but keep the (already unlocked) audio context alive
+            if (masterGain) {
+                try { masterGain.disconnect(); } catch (e) {}
+                masterGain = null;
+            }
+        }
+
+        // ---- Keep screen on (Wake Lock API + video fallback for older iOS / home-screen apps) ----
+        const NOSLEEP_MP4 = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAANzbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAA+gAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAp10cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAA+gAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAPoAAAQAAABAAAAAAIVbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAKABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABwG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAYBzdGJsAAAAvHN0c2QAAAAAAAAAAQAAAKxhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAAMmF2Y0MBZAAK/+EAF2dkAAqs2V7ARAAAAwAEAAADACg8SJZYAQAEaO+Py/34+AAAAAAQcGFzcAAAAAEAAAABAAAAFGJ0cnQAAAAAAAAXoAAAF6AAAAAYc3R0cwAAAAAAAAABAAAABQAACAAAAAAUc3RzcwAAAAAAAAABAAAAAQAAADhjdHRzAAAAAAAAAAUAAAABAAAQAAAAAAEAACgAAAAAAQAAEAAAAAABAAAAAAAAAAEAAAgAAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAAFAAAAAQAAAChzdHN6AAAAAAAAAAAAAAAFAAACxAAAAAwAAAAMAAAADAAAAAwAAAAUc3RjbwAAAAAAAAABAAADowAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjAuMTYuMTAwAAAACGZyZWUAAAL8bWRhdAAAAqoGBf//ptxF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjQgcjMxMDggMzFlMTlmOSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjMgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0xIHJlZj0xIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDM6MHgzIG1lPWhleCBzdWJtZT0yIHBzeT0xIHBzeV9yZD0xLjAwOjAuMDAgbWl4ZWRfcmVmPTAgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0wIDh4OGRjdD0xIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PTAgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0xIGtleWludD0yNTAga2V5aW50X21pbj01IHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9MTAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAEmWIhAAS/+T/BeD+9Dtfd7P/gQAAAAhBmiQYh//+4AAAAAhBnkJCCH+rgQAAAAgBnmFEP/+zgAAAAAgBnmNEP/+zgQ==";
+        const NOSLEEP_WEBM = "data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAI/EU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHYTbuMU6uEElTDZ1OsggEeTbuMU6uEHFO7a1OsggIp7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsirXsYMPQkBNgI1MYXZmNjAuMTYuMTAwV0GNTGF2ZjYwLjE2LjEwMESJiECPQAAAAAAAFlSua8GuAQAAAAAAADjXgQFzxYhbkUCN86iLMJyBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhAvrwgDgibCBELqBEJqBAhJUw2f8c3OgY8CAZ8iaRaOHRU5DT0RFUkSHjUxhdmY2MC4xNi4xMDBzc9ZjwItjxYhbkUCN86iLMGfIoUWjh0VOQ09ERVJEh5RMYXZjNjAuMzEuMTAyIGxpYnZweGfIoUWjiERVUkFUSU9ORIeTMDA6MDA6MDEuMDAwMDAwMDAwAB9DtnVAhOeBAKOjgQAAgBACAJ0BKhAAEAAARwiFhYiFhIgCAgAMDWAA/v+rUICjlYEAyACxAQAFEKwAGAAYWC/0AAgAAKOVgQGQALEBAAUQrAAYABhYL/QACAAAo5WBAlgAsQEABRCsABgAGFgv9AAIAACjlYEDIACxAQAFEKwAGAAYWC/0AAgAABxTu2uRu4+zgQC3iveBAfGCAZ/wgQM=";
+        let wakeEnabled = true;
+        let wakeLock = null;
+        let wakeVideo = null;
+
+        function updateWakeUI() {
+            const btn = document.getElementById('wakeBtn');
+            const icon = document.getElementById('wakeIcon');
+            if (!btn) return;
+            btn.style.opacity = wakeEnabled ? '1' : '0.45';
+            icon.className = wakeEnabled
+                ? 'inline-flex text-blue-600 dark:text-orange-400'
+                : 'inline-flex text-slate-500';
+            icon.querySelector('svg').style.fill = wakeEnabled ? 'currentColor' : 'none';
+            icon.querySelector('svg').style.fillOpacity = wakeEnabled ? '0.25' : '0';
+            btn.title = wakeEnabled ? 'Screen always on: ON' : 'Screen always on: OFF';
+        }
+
+        async function requestWake() {
+            if (!wakeEnabled) return;
+            let ok = false;
+            try {
+                if ('wakeLock' in navigator && document.visibilityState === 'visible') {
+                    if (!wakeLock) {
+                        wakeLock = await navigator.wakeLock.request('screen');
+                        wakeLock.addEventListener('release', () => { wakeLock = null; });
+                    }
+                    ok = true;
+                }
+            } catch (e) { wakeLock = null; }
+            // Fallback: a tiny looping silent video keeps the screen awake where the API is missing or unreliable
+            if (!ok || isStandaloneApp()) startVideoWake();
+        }
+
+        function startVideoWake() {
+            try {
+                if (!wakeVideo) {
+                    wakeVideo = document.createElement('video');
+                    wakeVideo.setAttribute('playsinline', '');
+                    wakeVideo.setAttribute('muted', '');
+                    wakeVideo.muted = true;
+                    wakeVideo.loop = true;
+                    wakeVideo.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;bottom:0;left:0;';
+                    const s1 = document.createElement('source'); s1.src = NOSLEEP_WEBM; s1.type = 'video/webm';
+                    const s2 = document.createElement('source'); s2.src = NOSLEEP_MP4; s2.type = 'video/mp4';
+                    wakeVideo.appendChild(s1); wakeVideo.appendChild(s2);
+                    document.body.appendChild(wakeVideo);
+                }
+                const p = wakeVideo.play();
+                if (p && p.catch) p.catch(() => {});
+            } catch (e) {}
+        }
+
+        function releaseWake() {
+            if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+            if (wakeVideo) { wakeVideo.pause(); }
+        }
+
+        function toggleWake() {
+            wakeEnabled = !wakeEnabled;
+            try { localStorage.setItem('t2_wake', wakeEnabled ? '1' : '0'); } catch (e) {}
+            if (wakeEnabled) requestWake(); else releaseWake();
+            updateWakeUI();
+        }
+
+        function isStandaloneApp() {
+            return window.navigator.standalone === true ||
+                   (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        }
+
+        // The lock is released by the browser when the page is hidden: re-acquire on return
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') requestWake();
+        });
+        // First tap anywhere activates it (some browsers require a user gesture)
+        ['touchend', 'click', 'keydown'].forEach(evt =>
+            document.addEventListener(evt, () => { requestWake(); }, { passive: true }));
+
+        try { wakeEnabled = localStorage.getItem('t2_wake') !== '0'; } catch (e) {}
+        updateWakeUI();
+        requestWake();
+
+        function toggleFullscreen() {
+            const isSimulated = appContainer.classList.contains('simulated-fullscreen');
+            
+            if (isSimulated) {
+                appContainer.classList.remove('simulated-fullscreen');
+                return;
+            }
+
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                const req = appContainer.requestFullscreen || appContainer.webkitRequestFullscreen;
+                if (req) {
+                    req.call(appContainer).catch(err => {
+                        appContainer.classList.add('simulated-fullscreen');
+                    });
+                } else {
+                    appContainer.classList.add('simulated-fullscreen');
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
